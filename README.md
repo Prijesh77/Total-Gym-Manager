@@ -47,6 +47,14 @@ These rules are enforced in the database with Row Level Security, not just hidde
 **Status rules** (calculated, never stored): `end_date` is the last valid day.
 Active = more than 7 days left · Expiring soon = 0–7 days left · Expired = end date passed · Frozen = paused.
 
+## Putting it online (Vercel)
+
+1. Sign in at https://vercel.com with GitHub and **Add New → Project → Import** this repository.
+2. Under **Environment Variables** add `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` (same values as `.env.local`), then **Deploy**.
+3. In Supabase → **Authentication → URL Configuration**, set **Site URL** to your Vercel address (e.g. `https://total-gym-manager.vercel.app`) and add it under **Redirect URLs**.
+
+Every `git push` to `main` redeploys automatically. `vercel.json` makes page links (e.g. `/members/…`) work on refresh.
+
 ## SMS reminders (optional, later)
 
 WhatsApp reminders work out of the box. Automatic SMS needs a Nepali SMS gateway account
